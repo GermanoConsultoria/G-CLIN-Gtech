@@ -89,6 +89,55 @@
   --shadow-card:   0 1px 4px rgba(0,0,0,0.07);
 }
 
+.dark {
+  /* Fundos — azul-marinho escuro */
+  --background:          #0F1620;
+  --card:                #182232;
+  --popover:             #182232;
+
+  /* Texto — contraste alto */
+  --foreground:          #E8ECF2;
+  --card-foreground:     #E8ECF2;
+  --popover-foreground:  #E8ECF2;
+
+  /* Primária — azul mais claro para contraste no fundo escuro */
+  --primary:             #6E95BE;
+  --primary-foreground:  #0F1620;
+
+  /* Secundária */
+  --secondary:           #24324A;
+  --secondary-foreground:#C7D5E7;
+
+  /* Muted */
+  --muted:               #202B3D;
+  --muted-foreground:    #8F9CB0;
+
+  /* Accent */
+  --accent:              #24324A;
+  --accent-foreground:   #C7D5E7;
+
+  /* Bordas e inputs */
+  --border:              #28334A;
+  --input:               #24324A;
+  --ring:                #6E95BE;
+
+  /* Status */
+  --destructive:         #E25C4A;
+  --destructive-foreground: #0F1620;
+  --success:             #3FA86A;
+  --success-foreground:  #0F1620;
+  --warning:             #D29A3A;
+  --warning-foreground:  #0F1620;
+  --whatsapp:            #25D366;
+  --whatsapp-foreground: #0F1620;
+
+  /* Decorativo */
+  --gradient-hero: linear-gradient(135deg, #182232 0%, #24324A 50%, #3A577A 100%);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --gold-mid:            #6E95BE;
+  --shadow-card:   0 1px 4px rgba(0,0,0,0.3);
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   body {

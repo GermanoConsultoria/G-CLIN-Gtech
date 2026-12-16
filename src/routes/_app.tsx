@@ -9,6 +9,7 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { temAcesso, type Modulo } from "@/lib/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 import gtechLogo from "@/assets/g-tech-logo.png";
 import logoGTech from "@/assets/g-tech-logo.png";
 
@@ -56,7 +57,7 @@ function NavItem({
       onClick={() => setMobileOpen(false)}
       className={`flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
         isCollapsed ? "justify-center" : "justify-start gap-3"
-      } ${active ? "bg-[#A0B6D0]/10 text-[#A0B6D0]" : "text-gray-700 hover:bg-black/5"}`}
+      } ${active ? "bg-[#A0B6D0]/10 text-[#A0B6D0]" : "text-gray-700 hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/5"}`}
     >
       <item.icon className={`h-6 w-6 shrink-0 ${active ? "text-[#A0B6D0]" : "text-[#4A688C]"}`} />
       {!isCollapsed && <span className="whitespace-nowrap">{item.label}</span>}
@@ -110,8 +111,8 @@ function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans overflow-hidden">
-      
+    <div className="flex min-h-screen bg-gray-50 dark:bg-[#0F1620] font-sans overflow-hidden">
+
       {/* Overlay Mobile */}
       {mobileOpen && (
         <div
@@ -122,7 +123,7 @@ function AppLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#F1F5FA] shadow-xl transition-all duration-300 ease-in-out lg:static
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#F1F5FA] dark:bg-[#121A28] shadow-xl transition-all duration-300 ease-in-out lg:static
           ${mobileOpen ? "translate-x-0 w-72" : "-translate-x-full lg:translate-x-0"}
           ${isCollapsed ? "lg:w-20" : "lg:w-72"}
         `}
@@ -208,11 +209,12 @@ function AppLayout() {
         </nav>
 
         {/* Rodapé da Sidebar */}
-        <div className="border-t border-[#A0B6D0]/20 p-3">
+        <div className="border-t border-[#A0B6D0]/20 p-3 flex flex-col gap-1">
+          <ThemeToggle isCollapsed={isCollapsed} />
           <button
             onClick={() => supabase.auth.signOut().then(() => nav({ to: "/" }))}
             title={isCollapsed ? "Sair" : undefined}
-            className={`flex w-full items-center rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 ${
+            className={`flex w-full items-center rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 ${
               isCollapsed ? "justify-center" : "justify-start gap-3"
             }`}
           >
@@ -226,21 +228,24 @@ function AppLayout() {
       <div className="flex flex-1 flex-col overflow-hidden h-screen">
         
         {/* Header Mobile */}
-        <header className="flex h-20 items-center justify-between border-b bg-white px-4 lg:hidden shadow-sm">
-          <div className="flex items-center gap-3 font-display font-bold text-[#4A688C]">
+        <header className="flex h-20 items-center justify-between border-b bg-white dark:bg-[#121A28] px-4 lg:hidden shadow-sm">
+          <div className="flex items-center gap-3 font-display font-bold text-[#4A688C] dark:text-[#6E95BE]">
             <img src={logoGTech} alt="G-Tech" className="h-12 w-auto max-w-[120px] object-contain" />
             G-Tech
           </div>
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="rounded-md p-2 text-[#4A688C] hover:bg-gray-100 transition-colors"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle isCollapsed />
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="rounded-md p-2 text-[#4A688C] dark:text-[#6E95BE] hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+          </div>
         </header>
 
         {/* Conteúdo Renderizado (Rotas) */}
-        <main className="flex-1 overflow-auto bg-[#FAFAFB] p-6 lg:p-10 relative">
+        <main className="flex-1 overflow-auto bg-[#FAFAFB] dark:bg-[#0F1620] p-6 lg:p-10 relative">
           <Outlet />
         </main>
       </div>
